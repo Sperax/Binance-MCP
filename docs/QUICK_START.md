@@ -8,7 +8,7 @@ Get started with the Binance MCP Server in minutes.
 
 ```bash
 # Clone the repository
-git clone https://github.com/nirholas/Binance-MCP.git
+git clone https://github.com/Sperax/Binance-MCP.git
 cd Binance-MCP
 
 # Install dependencies

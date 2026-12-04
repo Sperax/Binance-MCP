@@ -74,6 +74,6 @@ Ask your AI:
 
 ## Resources
 
-- [GitHub](https://github.com/nirholas/binance-mcp)
+- [GitHub](https://github.com/Sperax/binance-mcp)
 - [Binance API Docs](https://binance-docs.github.io/apidocs/)
 - [OpenRouter Docs](https://openrouter.ai/docs)

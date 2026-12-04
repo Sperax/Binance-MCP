@@ -99,7 +99,7 @@ Binance MCP Server enables AI assistants like **Claude**, **ChatGPT**, and other
 
 ```bash
 # Clone the repository
-git clone https://github.com/nirholas/Binance-MCP.git
+git clone https://github.com/Sperax/Binance-MCP.git
 cd Binance-MCP
 
 # Install dependencies
@@ -674,4 +674,4 @@ curl -X POST https://modelcontextprotocol.name/mcp/binance-mcp \
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/Binance-MCP&type=Date)](https://star-history.com/#nirholas/Binance-MCP&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Sperax/Binance-MCP&type=Date)](https://star-history.com/#Sperax/Binance-MCP&Date)
