@@ -68,6 +68,17 @@ export const payClient = new Pay({ configurationRestAPI });
 export const rebateClient = new Rebate({ configurationRestAPI });
 export const miningClient = new Mining({ configurationRestAPI });
 
+// Build a query string, dropping undefined/null params. String(undefined) would
+// otherwise send the literal "undefined" and change what the signature covers.
+function buildQuery(params: Record<string, any>): string {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+        if (value === undefined || value === null) continue;
+        query.append(key, String(value));
+    }
+    return query.toString();
+}
+
 // Generic REST client for APIs without dedicated packages
 // (Margin, Futures, Options, Gift Card, Portfolio Margin)
 function generateSignature(queryString: string): string {
@@ -81,9 +92,7 @@ async function makeSignedRequest(
 ): Promise<any> {
     const timestamp = Date.now();
     const queryParams = { ...params, timestamp };
-    const queryString = new URLSearchParams(
-        Object.fromEntries(Object.entries(queryParams).map(([k, v]) => [k, String(v)]))
-    ).toString();
+    const queryString = buildQuery(queryParams);
     const signature = generateSignature(queryString);
     const url = `${BASE_URL}${endpoint}?${queryString}&signature=${signature}`;
 
@@ -104,9 +113,7 @@ async function makeSignedRequest(
 }
 
 async function makePublicRequest(endpoint: string, params: Record<string, any> = {}): Promise<any> {
-    const queryString = new URLSearchParams(
-        Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)]))
-    ).toString();
+    const queryString = buildQuery(params);
     const url = `${BASE_URL}${endpoint}${queryString ? "?" + queryString : ""}`;
 
     const response = await fetch(url, {
@@ -258,9 +265,7 @@ async function makeFuturesSignedRequest(
 ): Promise<any> {
     const timestamp = Date.now();
     const queryParams = { ...params, timestamp };
-    const queryString = new URLSearchParams(
-        Object.fromEntries(Object.entries(queryParams).map(([k, v]) => [k, String(v)]))
-    ).toString();
+    const queryString = buildQuery(queryParams);
     const signature = generateSignature(queryString);
     const url = `${baseUrl}${endpoint}?${queryString}&signature=${signature}`;
 
@@ -285,9 +290,7 @@ async function makeFuturesPublicRequest(
     endpoint: string,
     params: Record<string, any> = {}
 ): Promise<any> {
-    const queryString = new URLSearchParams(
-        Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)]))
-    ).toString();
+    const queryString = buildQuery(params);
     const url = `${baseUrl}${endpoint}${queryString ? "?" + queryString : ""}`;
 
     const response = await fetch(url, {
