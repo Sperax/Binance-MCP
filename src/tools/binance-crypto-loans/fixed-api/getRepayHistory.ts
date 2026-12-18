@@ -33,7 +33,8 @@ export function registerBinanceCryptoLoansFixedRepayHistory(server: McpServer) {
         },
         async (params) => {
             try {
-                const response = await cryptoLoanClient.restAPI.getLoanRepaymentHistory({
+                // Removed from @binance/crypto-loan 11; same signed endpoint the v9 method called.
+                const response = await cryptoLoanClient.restAPI.sendSignedRequest<unknown>("/sapi/v1/loan/repay/history", "GET", {
                     ...(params.orderId && { orderId: params.orderId }),
                     ...(params.loanCoin && { loanCoin: params.loanCoin }),
                     ...(params.collateralCoin && { collateralCoin: params.collateralCoin }),

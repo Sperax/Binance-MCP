@@ -8,6 +8,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { cryptoLoanClient } from "../../../config/binanceClient.js";
 import { z } from "zod";
+import { CryptoLoanRestAPI } from "@binance/crypto-loan";
 
 export function registerBinanceCryptoLoansFlexibleAdjustLTV(server: McpServer) {
     server.tool(
@@ -31,7 +32,7 @@ export function registerBinanceCryptoLoansFlexibleAdjustLTV(server: McpServer) {
                     loanCoin: params.loanCoin,
                     collateralCoin: params.collateralCoin,
                     adjustmentAmount: params.adjustmentAmount,
-                    direction: params.direction,
+                    direction: CryptoLoanRestAPI.FlexibleLoanAdjustLtvDirectionEnum[params.direction],
                     ...(params.recvWindow && { recvWindow: params.recvWindow })
                 });
 
