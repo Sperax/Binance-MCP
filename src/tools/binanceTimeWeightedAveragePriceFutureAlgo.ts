@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { algoClient, spotClient } from "../config/client.js";
+import { AlgoRestAPI } from "@binance/algo";
 
 export function registerBinanceTimeWeightedAveragePriceFutureAlgo(server: McpServer) {
   server.tool(
@@ -19,7 +20,7 @@ export function registerBinanceTimeWeightedAveragePriceFutureAlgo(server: McpSer
 
         const result = await algoClient.restAPI.timeWeightedAveragePriceSpotAlgo({
           symbol,
-          side,
+          side: AlgoRestAPI.TimeWeightedAveragePriceSpotAlgoSideEnum[side],
           quantity,
           duration,
         });

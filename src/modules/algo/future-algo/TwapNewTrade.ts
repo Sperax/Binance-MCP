@@ -2,6 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { algoClient } from "../../../config/binanceClient.js";
 import { z } from "zod";
+import { AlgoRestAPI } from "@binance/algo";
 
 export function registerBinanceTwapNewTrade(server: McpServer) {
     server.tool(
@@ -42,10 +43,12 @@ export function registerBinanceTwapNewTrade(server: McpServer) {
             try {
                 const response = await algoClient.restAPI.timeWeightedAveragePriceFutureAlgo({
                     symbol: params.symbol,
-                    side: params.side,
+                    side: AlgoRestAPI.TimeWeightedAveragePriceFutureAlgoSideEnum[params.side],
                     quantity: params.quantity,
                     duration: params.duration,
-                    ...(params.positionSide && { positionSide: params.positionSide }),
+                    ...(params.positionSide && {
+                        positionSide: AlgoRestAPI.TimeWeightedAveragePriceFutureAlgoPositionSideEnum[params.positionSide]
+                    }),
                     ...(params.clientAlgoId && { clientAlgoId: params.clientAlgoId }),
                     ...(params.reduceOnly !== undefined && { reduceOnly: params.reduceOnly }),
                     ...(params.limitPrice !== undefined && { limitPrice: params.limitPrice }),

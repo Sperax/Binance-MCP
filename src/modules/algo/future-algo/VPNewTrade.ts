@@ -2,6 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { algoClient } from "../../../config/binanceClient.js";
 import { z } from "zod";
+import { AlgoRestAPI } from "@binance/algo";
 
 export function registerBinanceVPNewTrade(server: McpServer) {
     server.tool(
@@ -39,10 +40,12 @@ export function registerBinanceVPNewTrade(server: McpServer) {
             try {
                 const response = await algoClient.restAPI.volumeParticipationFutureAlgo({
                     symbol: params.symbol,
-                    side: params.side,
+                    side: AlgoRestAPI.VolumeParticipationFutureAlgoSideEnum[params.side],
                     quantity: params.quantity,
-                    urgency: params.urgency,
-                    ...(params.positionSide && { positionSide: params.positionSide }),
+                    urgency: AlgoRestAPI.VolumeParticipationFutureAlgoUrgencyEnum[params.urgency],
+                    ...(params.positionSide && {
+                        positionSide: AlgoRestAPI.VolumeParticipationFutureAlgoPositionSideEnum[params.positionSide]
+                    }),
                     ...(params.clientAlgoId && { clientAlgoId: params.clientAlgoId }),
                     ...(params.reduceOnly !== undefined && { reduceOnly: params.reduceOnly }),
                     ...(params.limitPrice !== undefined && { limitPrice: params.limitPrice }),

@@ -22,11 +22,17 @@ export function registerBinanceChangeAutoCompoundStatus(server: McpServer) {
         },
         async (params) => {
             try {
-                const response = await dualInvestmentClient.restAPI.changeAutoCompoundStatus({
-                    positionId: params.positionId,
-                    autoCompoundPlan: params.autoCompoundPlan,
-                    ...(params.recvWindow && { recvWindow: params.recvWindow })
-                });
+                // Removed from @binance/dual-investment 6; same signed request the v4 method sent.
+                // Binance no longer documents this endpoint, so it may answer with an error.
+                const response = await dualInvestmentClient.restAPI.sendSignedRequest<unknown>(
+                    "/sapi/v1/dci/product/auto_compound/edit-status",
+                    "POST",
+                    {
+                        positionId: params.positionId,
+                        ...(params.autoCompoundPlan && { AutoCompoundPlan: params.autoCompoundPlan }),
+                        ...(params.recvWindow && { recvWindow: params.recvWindow })
+                    }
+                );
 
                 const data = await response.data();
 

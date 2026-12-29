@@ -2,6 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { algoClient } from "../../../config/binanceClient.js";
 import { z } from "zod";
+import { AlgoRestAPI } from "@binance/algo";
 
 export function registerBinanceFutureHistoricalAlgoOrder(server: McpServer) {
     server.tool(
@@ -27,7 +28,9 @@ export function registerBinanceFutureHistoricalAlgoOrder(server: McpServer) {
             try {
                 const response = await algoClient.restAPI.queryHistoricalAlgoOrdersFutureAlgo({
                     ...(params.symbol !== undefined && { symbol: params.symbol }),
-                    ...(params.side !== undefined && { side: params.side }),
+                    ...(params.side !== undefined && {
+                        side: AlgoRestAPI.QueryHistoricalAlgoOrdersFutureAlgoSideEnum[params.side]
+                    }),
                     ...(params.startTime !== undefined && { startTime: params.startTime }),
                     ...(params.endTime !== undefined && { endTime: params.endTime }),
                     ...(params.page !== undefined && { page: params.page }),

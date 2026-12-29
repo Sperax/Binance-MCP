@@ -2,6 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { dualInvestmentClient } from "../../../config/binanceClient.js";
 import { z } from "zod";
+import { DualInvestmentRestAPI } from "@binance/dual-investment";
 
 export function registerBinanceGetDualInvestmentProductList(server: McpServer) {
     server.tool(
@@ -29,7 +30,7 @@ export function registerBinanceGetDualInvestmentProductList(server: McpServer) {
         async (params) => {
             try {
                 const response = await dualInvestmentClient.restAPI.getDualInvestmentProductList({
-                    optionType: params.optionType,
+                    optionType: DualInvestmentRestAPI.GetDualInvestmentProductListOptionTypeEnum[params.optionType],
                     exercisedCoin: params.exercisedCoin,
                     investCoin: params.investCoin,
                     ...(params.pageSize && { pageSize: params.pageSize }),

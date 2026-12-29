@@ -2,6 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { algoClient } from "../../../config/binanceClient.js";
 import { z } from "zod";
+import { AlgoRestAPI } from "@binance/algo";
 
 export function registerBinanceSpotHistoricalAlgoOrders(server: McpServer) {
     server.tool(
@@ -27,7 +28,9 @@ export function registerBinanceSpotHistoricalAlgoOrders(server: McpServer) {
             try {
                 const response = await algoClient.restAPI.queryHistoricalAlgoOrdersSpotAlgo({
                     ...(params.symbol && { symbol: params.symbol }),
-                    ...(params.side && { side: params.side }),
+                    ...(params.side && {
+                        side: AlgoRestAPI.QueryHistoricalAlgoOrdersSpotAlgoSideEnum[params.side]
+                    }),
                     ...(params.startTime && { startTime: params.startTime }),
                     ...(params.endTime && { endTime: params.endTime }),
                     ...(params.page && { page: params.page }),
